@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Dinner Timing Guide</title>
+    <style>
+        :root {
+            --primary: #b30000;
+            --primary-dark: #800000;
+            --accent: #2e7d32;
+            --bg: #f9f9fb;
+            --card-bg: #ffffff;
+            --text: #333333;
+            --border: #e0e0e0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2rem;
+        }
+
+        header p {
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 8px;
+            margin-top: 0;
+            font-size: 1.4rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 12px;
+            align-items: end;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        input, select {
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        button {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background 0.2s;
+            height: 42px;
+        }
+
+        button:hover {
+            background-color: #1b5e20;
+        }
+
+        .btn-danger {
+            background-color: #d32f2f;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            height: auto;
+        }
+
+        .btn-danger:hover {
+            background-color: #c62828;
+        }
+
+        .settings-bar {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            background: #fff;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: #f4f4f6;
+            color: #333;
+            font-size: 0.9rem;
+        }
+
+        .timeline-item {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .no-dishes {
+            text-align: center;
+            color: #777;
+            padding: 20px;
+            font-style: italic;
+        }
+
+        .print-btn {
+            display: block;
+            width: 100%;
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .print-btn:hover {
+            background-color: #000;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .card, .settings-bar {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+            .form-grid, .btn-danger, .print-btn, header {
+                display: none;
+            }
+            .print-header {
+                display: block !important;
+                text-align: center;
+                margin-bottom: 20px;
+            }
+        }
+
+        .print-header {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🎄 Christmas Dinner Master Planner</h1>
+        <p>Add your dishes, set your target serving time, and track your oven schedule effortlessly.</p>
+    </header>
+
+    <div class="print-header">
+        <h1>Christmas Dinner Schedule</h1>
+    </div>
+
+    <!-- Global Settings -->
+    <div class="settings-bar">
+        <div class="form-group" style="flex: 1;">
+            <label for="servingTime">Target Serving Time:</label>
+            <input type="time" id="servingTime" value="15:00" onchange="updateSchedule()">
+        </div>
+        <div style="flex: 2; font-size: 0.9rem; color: #666;">
+            💡 <em>Tip: Set the exact time you want everyone sitting at the table. The schedule will work backward automatically!</em>
+        </div>
+    </div>
+
+    <!-- Add Dish Form -->
+    <div class="card">
+        <h2>Add a Dish to Your Schedule</h2>
+        <form id="dishForm" onsubmit="addDish(event)">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="dishName">Dish Name & Oven Temp</label>
+                    <input type="text" id="dishName" placeholder="e.g., Turkey (190°C) or Roast Potatoes" required>
+                </div>
+                <div class="form-group">
+                    <label for="cookTime">Duration (Mins)</label>
+                    <input type="number" id="cookTime" min="1" max="600" value="60" required>
+                </div>
+                <div class="form-group">
+                    <label for="restTime">Resting (Mins)</label>
+                    <input type="number" id="restTime" min="0" max="180" value="0">
+                </div>
+                <div>
+                    <button type="submit">Add Dish</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Generated Schedule Table -->
+    <div class="card">
+        <h2>Oven & Prep Timeline</h2>
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time to Start</th>
+                        <th>Dish / Action</th>
+                        <th>Duration</th>
+                        <th>Resting</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="scheduleBody">
+                    <!-- Dynamic rows go here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">🖨️ Print Kitchen Schedule</button>
+</div>
+
+<script>
+    // Initial sample dishes to help get started
+    let dishes = [
+        { id: 1, name: "Stuffed Turkey (190°C)", duration: 180, rest: 30 },
+        { id: 2, name: "Roast Potatoes & Parsnips (200°C)", duration: 60, rest: 0 },
+        { id: 3, name: "Pigs in Blankets", duration: 30, rest: 0 },
+        { id: 4, name: "Brussel Sprouts & Stuffing Balls", duration: 25, rest: 0 }
+    ];
+
+    function renderSchedule() {
+        const tbody = document.getElementById('scheduleBody');
+        tbody.innerHTML = '';
+
+        if (dishes.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" class="no-dishes">No dishes added yet. Use the form above to add your Christmas menu items!</td></tr>`;
+            return;
+        }
+
+        const servingTimeStr = document.getElementById('servingTime').value;
+        if (!servingTimeStr) return;
+
+        const [serveHours, serveMinutes] = servingTimeStr.split(':').map(Number);
+        const serveDate = new Date();
+        serveDate.setHours(serveHours, serveMinutes, 0, 0);
+
+        // Sort dishes by start time (calculated backwards from serving time)
+        // Total time needed = duration + rest
+        const processedDishes = dishes.map(dish => {
+            const totalMinutesNeeded = dish.duration + dish.rest;
+            const startTime = new Date(serveDate.getTime() - totalMinutesNeeded * 60000);
+            return { ...dish, startTime, totalMinutesNeeded };
+        });
+
+        processedDishes.sort((a, b) => a.startTime - b.startTime);
+
+        processedDishes.forEach(dish => {
+            const timeString = dish.startTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+            
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td class="timeline-item">${timeString}</td>
+                <td>${escapeHtml(dish.name)}</td>
+                <td>${dish.duration} mins</td>
+                <td>${dish.rest > 0 ? dish.rest + ' mins' : '-'}</td>
+                <td><button class="btn-danger" onclick="removeDish(${dish.id})">Remove</button></td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+
+    function addDish(event) {
+        event.preventDefault();
+        const nameInput = document.getElementById('dishName');
+        const cookInput = document.getElementById('cookTime');
+        const restInput = document.getElementById('restTime');
+
+        const newDish = {
+            id: Date.now(),
+            name: nameInput.value,
+            duration: parseInt(cookInput.value),
+            rest: parseInt(restInput.value) || 0
+        };
+
+        dishes.push(newDish);
+        nameInput.value = '';
+        cookInput.value = '60';
+        restInput.value = '0';
+        renderSchedule();
+    }
+
+    function removeDish(id) {
+        dishes = dishes.filter(dish => dish.id !== id);
+        renderSchedule();
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+
+    // Initial render on load
+    window.onload = renderSchedule;
+</script>
+
+</body>
+</html>
