@@ -31,7 +31,7 @@
         }
 
         .container {
-            max-width: 960px;
+            max-width: 1000px;
             margin: 0 auto;
         }
 
@@ -130,6 +130,16 @@
             background-color: #37474f;
         }
 
+        .btn-edit {
+            background-color: #1565c0;
+            padding: 5px 12px;
+            font-size: 0.82rem;
+        }
+
+        .btn-edit:hover {
+            background-color: #0d47a1;
+        }
+
         .btn-danger {
             background-color: #d32f2f;
             padding: 5px 10px;
@@ -149,7 +159,7 @@
 
         .stage-row {
             display: grid;
-            grid-template-columns: 2fr 1fr auto auto;
+            grid-template-columns: 2fr 95px auto auto auto;
             gap: 10px;
             align-items: center;
             margin-bottom: 8px;
@@ -159,7 +169,7 @@
             border-radius: 6px;
         }
 
-        @media (max-width: 680px) {
+        @media (max-width: 820px) {
             .stage-row {
                 grid-template-columns: 1fr 1fr;
             }
@@ -170,22 +180,41 @@
             align-items: center;
             gap: 6px;
             margin: 0;
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             cursor: pointer;
             user-select: none;
+            white-space: nowrap;
         }
 
-        .checkbox-label input[type="checkbox"] {
+        .checkbox-label input[type="checkbox"],
+        .done-checkbox {
             width: 17px;
             height: 17px;
-            accent-color: var(--oven);
+            accent-color: var(--accent);
             cursor: pointer;
+        }
+
+        .stage-oven {
+            accent-color: var(--oven) !important;
         }
 
         .form-actions {
             margin-top: 14px;
             display: flex;
+            flex-wrap: wrap;
             gap: 10px;
+            align-items: center;
+        }
+
+        .editing-banner {
+            background: #e3f2fd;
+            border-left: 4px solid #1565c0;
+            color: #0d47a1;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
         }
 
         /* Dish Menu Summary */
@@ -203,6 +232,12 @@
             border: 1px solid var(--border);
             border-radius: 8px;
             background: #fcfcfd;
+        }
+
+        .dish-actions {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
         }
 
         .dish-title {
@@ -237,6 +272,12 @@
             background: var(--prep-bg);
             color: var(--prep);
             border: 1px solid #bbdefb;
+        }
+
+        .pill-split {
+            background: #f3e5f5;
+            color: #6a1b9a;
+            border: 1px solid #e1bee7;
         }
 
         .pill-warn {
@@ -277,7 +318,7 @@
         }
 
         th, td {
-            padding: 11px 12px;
+            padding: 10px 12px;
             text-align: left;
             border-bottom: 1px solid var(--border);
             vertical-align: middle;
@@ -293,6 +334,19 @@
             background-color: #fff5f5;
         }
 
+        tr.row-marker-end {
+            background-color: #fffdf5;
+        }
+
+        tr.row-completed {
+            opacity: 0.58;
+            background-color: #f3f7f3 !important;
+        }
+
+        tr.row-completed td.task-text {
+            text-decoration: line-through;
+        }
+
         .timeline-time {
             font-weight: bold;
             color: var(--primary);
@@ -304,6 +358,156 @@
             color: #777;
             padding: 20px;
             font-style: italic;
+        }
+
+        /* Linear Visual Timeline */
+        .linear-timeline-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.86rem;
+            color: #555;
+            margin-bottom: 12px;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .legend-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .linear-scroll {
+            overflow-x: auto;
+            padding: 10px 12px 16px 12px;
+        }
+
+        .linear-canvas {
+            position: relative;
+            min-width: 720px;
+            height: 180px;
+            margin: 0 24px;
+        }
+
+        .linear-track {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: #d8dce3;
+            border-radius: 999px;
+            transform: translateY(-50%);
+        }
+
+        .linear-point {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+        }
+
+        .point-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 2.5px solid #fff;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+
+        .point-dot:hover {
+            transform: scale(1.25);
+        }
+
+        .dot-oven { background: var(--oven); }
+        .dot-prep { background: var(--prep); }
+        .dot-done { background: var(--accent); }
+
+        .point-label {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.72rem;
+            line-height: 1.25;
+            white-space: nowrap;
+            background: #fff;
+            border: 1px solid #e2e4e8;
+            border-radius: 5px;
+            padding: 3px 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            text-align: center;
+            max-width: 150px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .point-label.top {
+            bottom: 18px;
+        }
+
+        .point-label.bottom {
+            top: 18px;
+        }
+
+        .point-label strong {
+            color: var(--primary);
+        }
+
+        .point-label.done {
+            opacity: 0.65;
+            text-decoration: line-through;
+        }
+
+        .now-marker {
+            position: absolute;
+            top: 12px;
+            bottom: 12px;
+            width: 2.5px;
+            background: #d32f2f;
+            z-index: 4;
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+
+        .now-badge {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #d32f2f;
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: bold;
+            padding: 2px 7px;
+            border-radius: 999px;
+            white-space: nowrap;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .tick-label {
+            position: absolute;
+            top: calc(50% + 12px);
+            transform: translateX(-50%);
+            font-size: 0.72rem;
+            color: #777;
+            white-space: nowrap;
         }
 
         .print-btn {
@@ -351,7 +555,7 @@
 <div class="container">
     <header>
         <h1>🎄 Christmas Dinner Master Planner</h1>
-        <p>Multi-stage prep, oven tracking, and clash detection—working backward from serving time.</p>
+        <p>Multi-stage prep, editable dishes, oven tracking, completion checkboxes, and live timeline.</p>
     </header>
 
     <div class="print-header">
@@ -369,14 +573,15 @@
             <input type="number" id="ovenCapacity" min="1" max="10" value="2" onchange="renderSchedule()">
         </div>
         <div style="flex: 1; font-size: 0.88rem; color: #666;">
-            💡 <em>Each stage marked <strong>In oven</strong> is checked for overlaps. If more items overlap than your oven capacity, they'll be flagged so you can stagger them.</em>
+            💡 <em>Tick <strong>Separate start/end</strong> on oven stages to get distinct prompts to put food in and take it out.</em>
         </div>
     </div>
 
-    <!-- Add Dish Form -->
-    <div class="card no-print">
-        <h2>Add a Dish & Preparation Stages</h2>
-        <form id="dishForm" onsubmit="addDish(event)">
+    <!-- Add / Edit Dish Form -->
+    <div class="card no-print" id="editorCard">
+        <h2 id="formHeading">Add a Dish & Preparation Stages</h2>
+        <div id="editingBanner" class="editing-banner" style="display: none;"></div>
+        <form id="dishForm" onsubmit="saveDish(event)">
             <div class="form-group">
                 <label for="dishName">Dish Name & Temp (optional)</label>
                 <input type="text" id="dishName" placeholder="e.g., Roast Potatoes (200°C)" required>
@@ -390,7 +595,8 @@
             <div id="stageRows"></div>
 
             <div class="form-actions">
-                <button type="submit">Add Dish to Menu</button>
+                <button type="submit" id="submitBtn">Add Dish to Menu</button>
+                <button type="button" class="btn-secondary" id="cancelEditBtn" style="display: none;" onclick="cancelEdit()">Cancel Edit</button>
             </div>
         </form>
     </div>
@@ -409,9 +615,10 @@
             <table>
                 <thead>
                     <tr>
-                        <th>Time (Start – End)</th>
+                        <th style="width: 52px;">Done</th>
+                        <th>Time</th>
                         <th>Dish</th>
-                        <th>Stage</th>
+                        <th>Stage / Prompt</th>
                         <th>Duration</th>
                         <th>Location</th>
                         <th>Oven Status</th>
@@ -422,55 +629,74 @@
         </div>
     </div>
 
+    <!-- Linear Visual Timeline -->
+    <div class="card">
+        <h2>Linear Kitchen Timeline (Live)</h2>
+        <div class="linear-timeline-meta">
+            <div class="legend">
+                <span class="legend-item"><span class="legend-dot dot-oven"></span> Oven task</span>
+                <span class="legend-item"><span class="legend-dot dot-prep"></span> Prep / Rest</span>
+                <span class="legend-item"><span class="legend-dot dot-done"></span> Completed</span>
+                <span class="legend-item"><span class="legend-dot" style="background:#d32f2f;"></span> Current time</span>
+            </div>
+            <div id="nowStatusText"></div>
+        </div>
+        <div class="linear-scroll">
+            <div class="linear-canvas" id="linearCanvas"></div>
+        </div>
+    </div>
+
     <button class="print-btn no-print" onclick="window.print()">🖨️ Print Kitchen Schedule</button>
 </div>
 
 <script>
-    // Sample dishes with multiple stages and inOven flags
+    let editingDishId = null;
+    let completedTasks = new Set();
+
+    // Sample dishes with multiple stages, inOven flags, and splitLines prompts
     let dishes = [
         {
             id: 1,
             name: "Stuffed Turkey (190°C)",
             stages: [
-                { name: "Roast covered", duration: 150, inOven: true },
-                { name: "Roast uncovered (browning)", duration: 30, inOven: true },
-                { name: "Rest under foil", duration: 30, inOven: false }
+                { name: "Roast covered", duration: 150, inOven: true, splitLines: true },
+                { name: "Roast uncovered (browning)", duration: 30, inOven: true, splitLines: true },
+                { name: "Rest under foil", duration: 30, inOven: false, splitLines: false }
             ]
         },
         {
             id: 2,
             name: "Roast Potatoes & Parsnips (200°C)",
             stages: [
-                { name: "Parboil & fluff", duration: 15, inOven: false },
-                { name: "Roast until crisp", duration: 60, inOven: true }
+                { name: "Parboil & fluff", duration: 15, inOven: false, splitLines: false },
+                { name: "Roast until crisp", duration: 60, inOven: true, splitLines: true }
             ]
         },
         {
             id: 3,
             name: "Pigs in Blankets",
             stages: [
-                { name: "Wrap & arrange on tray", duration: 10, inOven: false },
-                { name: "Bake", duration: 30, inOven: true }
+                { name: "Wrap & arrange on tray", duration: 10, inOven: false, splitLines: false },
+                { name: "Bake", duration: 30, inOven: true, splitLines: true }
             ]
         },
         {
             id: 4,
             name: "Brussels Sprouts & Stuffing Balls",
             stages: [
-                { name: "Bake stuffing balls", duration: 25, inOven: true },
-                { name: "Steam/boil sprouts", duration: 10, inOven: false }
+                { name: "Bake stuffing balls", duration: 25, inOven: true, splitLines: true },
+                { name: "Steam/boil sprouts", duration: 10, inOven: false, splitLines: false }
             ]
         }
     ];
 
-    function initStageBuilder() {
+    function setStageRows(stages) {
         const container = document.getElementById('stageRows');
         container.innerHTML = '';
-        addStageRow('Prep', 15, false);
-        addStageRow('Cook', 45, true);
+        stages.forEach(st => addStageRow(st.name, st.duration, st.inOven, st.splitLines));
     }
 
-    function addStageRow(name = '', duration = 20, inOven = true) {
+    function addStageRow(name = '', duration = 20, inOven = true, splitLines = false) {
         const container = document.getElementById('stageRows');
         const row = document.createElement('div');
         row.className = 'stage-row';
@@ -480,6 +706,10 @@
             <label class="checkbox-label">
                 <input type="checkbox" class="stage-oven" ${inOven ? 'checked' : ''}>
                 In oven?
+            </label>
+            <label class="checkbox-label">
+                <input type="checkbox" class="stage-split" ${splitLines ? 'checked' : ''}>
+                Separate start/end
             </label>
             <button type="button" class="btn-danger" onclick="removeStageRow(this)">Remove</button>
         `;
@@ -495,30 +725,77 @@
         btn.parentElement.remove();
     }
 
-    function addDish(event) {
+    function startEditDish(id) {
+        const dish = dishes.find(d => d.id === id);
+        if (!dish) return;
+
+        editingDishId = id;
+        document.getElementById('formHeading').textContent = 'Edit Dish & Preparation Stages';
+        const banner = document.getElementById('editingBanner');
+        banner.style.display = 'block';
+        banner.textContent = `Editing: ${dish.name}`;
+
+        document.getElementById('dishName').value = dish.name;
+        document.getElementById('submitBtn').textContent = 'Save Changes';
+        document.getElementById('cancelEditBtn').style.display = 'inline-block';
+
+        setStageRows(dish.stages);
+        document.getElementById('editorCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function cancelEdit() {
+        editingDishId = null;
+        document.getElementById('formHeading').textContent = 'Add a Dish & Preparation Stages';
+        document.getElementById('editingBanner').style.display = 'none';
+        document.getElementById('dishName').value = '';
+        document.getElementById('submitBtn').textContent = 'Add Dish to Menu';
+        document.getElementById('cancelEditBtn').style.display = 'none';
+        setStageRows([
+            { name: 'Prep', duration: 15, inOven: false, splitLines: false },
+            { name: 'Cook', duration: 45, inOven: true, splitLines: true }
+        ]);
+    }
+
+    function saveDish(event) {
         event.preventDefault();
-        const nameInput = document.getElementById('dishName');
+        const name = document.getElementById('dishName').value.trim();
         const stageEls = document.querySelectorAll('#stageRows .stage-row');
 
         const stages = Array.from(stageEls).map(row => ({
             name: row.querySelector('.stage-name').value.trim(),
             duration: parseInt(row.querySelector('.stage-duration').value, 10) || 1,
-            inOven: row.querySelector('.stage-oven').checked
+            inOven: row.querySelector('.stage-oven').checked,
+            splitLines: row.querySelector('.stage-split').checked
         }));
 
-        dishes.push({
-            id: Date.now(),
-            name: nameInput.value.trim(),
-            stages
-        });
+        if (editingDishId !== null) {
+            dishes = dishes.map(d => d.id === editingDishId ? { ...d, name, stages } : d);
+        } else {
+            dishes.push({
+                id: Date.now(),
+                name,
+                stages
+            });
+        }
 
-        nameInput.value = '';
-        initStageBuilder();
+        cancelEdit();
         renderSchedule();
     }
 
     function removeDish(id) {
         dishes = dishes.filter(d => d.id !== id);
+        if (editingDishId === id) {
+            cancelEdit();
+        }
+        renderSchedule();
+    }
+
+    function toggleTaskDone(taskKey) {
+        if (completedTasks.has(taskKey)) {
+            completedTasks.delete(taskKey);
+        } else {
+            completedTasks.add(taskKey);
+        }
         renderSchedule();
     }
 
@@ -537,7 +814,7 @@
             const totalMins = dish.stages.reduce((sum, s) => sum + s.duration, 0);
             const pills = dish.stages.map(s => `
                 <span class="pill ${s.inOven ? 'pill-oven' : 'pill-prep'}">
-                    ${s.inOven ? '🔥' : '🔪'} ${escapeHtml(s.name)} (${s.duration}m)
+                    ${s.inOven ? '🔥' : '🔪'} ${escapeHtml(s.name)} (${s.duration}m${s.splitLines ? ', split' : ''})
                 </span>
             `).join('');
 
@@ -547,14 +824,16 @@
                         <div class="dish-title">${escapeHtml(dish.name)} <span style="font-weight:normal; color:#666; font-size:0.85rem;">— ${totalMins} mins total</span></div>
                         <div class="stage-pills">${pills}</div>
                     </div>
-                    <button class="btn-danger" onclick="removeDish(${dish.id})">Remove</button>
+                    <div class="dish-actions">
+                        <button class="btn-edit" onclick="startEditDish(${dish.id})">Edit</button>
+                        <button class="btn-danger" onclick="removeDish(${dish.id})">Remove</button>
+                    </div>
                 </div>
             `;
         }).join('');
     }
 
     function findOvenClashes(ovenEvents, capacity) {
-        // Build unique boundary timestamps
         const points = [...new Set(ovenEvents.flatMap(e => [e.start.getTime(), e.end.getTime()]))].sort((a, b) => a - b);
         const clashes = [];
 
@@ -568,7 +847,6 @@
                 const key = names.join('|');
                 const prev = clashes[clashes.length - 1];
 
-                // Merge adjacent identical clash windows
                 if (prev && prev.key === key && prev.end.getTime() === segStart) {
                     prev.end = new Date(segEnd);
                 } else {
@@ -585,6 +863,9 @@
         return clashes;
     }
 
+    let lastTimelineRows = [];
+    let lastServeTimeMs = 0;
+
     function renderSchedule() {
         renderMenu();
 
@@ -594,7 +875,9 @@
         alertBox.innerHTML = '';
 
         if (dishes.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="6" class="no-dishes">No dishes added yet. Use the form above to build your schedule.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="7" class="no-dishes">No dishes added yet. Use the form above to build your schedule.</td></tr>`;
+            lastTimelineRows = [];
+            renderLinearTimeline();
             return;
         }
 
@@ -605,21 +888,23 @@
         const [serveHours, serveMinutes] = servingTimeStr.split(':').map(Number);
         const serveDate = new Date();
         serveDate.setHours(serveHours, serveMinutes, 0, 0);
+        lastServeTimeMs = serveDate.getTime();
 
-        // Compute backward start/end times for every stage
-        const timelineEvents = [];
+        const stageEvents = [];
         dishes.forEach(dish => {
             let cursor = serveDate.getTime();
             for (let i = dish.stages.length - 1; i >= 0; i--) {
                 const stage = dish.stages[i];
                 const end = new Date(cursor);
                 const start = new Date(cursor - stage.duration * 60000);
-                timelineEvents.push({
+                stageEvents.push({
                     dishId: dish.id,
+                    stageIndex: i,
                     dishName: dish.name,
                     stageName: stage.name,
                     duration: stage.duration,
                     inOven: stage.inOven,
+                    splitLines: Boolean(stage.splitLines),
                     start,
                     end
                 });
@@ -627,11 +912,7 @@
             }
         });
 
-        // Sort chronologically
-        timelineEvents.sort((a, b) => a.start - b.start || a.end - b.end);
-
-        // Detect oven clashes
-        const ovenEvents = timelineEvents.filter(e => e.inOven);
+        const ovenEvents = stageEvents.filter(e => e.inOven);
         const clashes = findOvenClashes(ovenEvents, ovenCapacity);
 
         if (clashes.length > 0) {
@@ -653,8 +934,8 @@
             `;
         }
 
-        // Render timeline rows
-        timelineEvents.forEach(ev => {
+        const timelineRows = [];
+        stageEvents.forEach(ev => {
             let peakOverlap = 0;
             let hasClash = false;
 
@@ -667,29 +948,162 @@
                 });
             }
 
+            if (ev.splitLines) {
+                const startKey = `${ev.dishId}-${ev.stageIndex}-start`;
+                const endKey = `${ev.dishId}-${ev.stageIndex}-end`;
+                timelineRows.push({
+                    key: startKey,
+                    sortTime: ev.start.getTime(),
+                    priority: 0,
+                    timeLabel: formatTime(ev.start),
+                    dishName: ev.dishName,
+                    stageLabel: ev.inOven ? `▶ Put in oven: ${ev.stageName}` : `▶ Start: ${ev.stageName}`,
+                    shortLabel: ev.inOven ? `In: ${ev.dishName}` : `Start: ${ev.stageName}`,
+                    durationLabel: `${ev.duration}m total`,
+                    inOven: ev.inOven,
+                    hasClash,
+                    peakOverlap,
+                    isEndMarker: false
+                });
+                timelineRows.push({
+                    key: endKey,
+                    sortTime: ev.end.getTime(),
+                    priority: 1,
+                    timeLabel: formatTime(ev.end),
+                    dishName: ev.dishName,
+                    stageLabel: ev.inOven ? `⏹ Take out of oven: ${ev.stageName}` : `⏹ Finish: ${ev.stageName}`,
+                    shortLabel: ev.inOven ? `Out: ${ev.dishName}` : `Done: ${ev.stageName}`,
+                    durationLabel: 'Prompt',
+                    inOven: ev.inOven,
+                    hasClash: false,
+                    peakOverlap: 0,
+                    isEndMarker: true
+                });
+            } else {
+                const singleKey = `${ev.dishId}-${ev.stageIndex}-single`;
+                timelineRows.push({
+                    key: singleKey,
+                    sortTime: ev.start.getTime(),
+                    priority: 0,
+                    timeLabel: `${formatTime(ev.start)} – ${formatTime(ev.end)}`,
+                    dishName: ev.dishName,
+                    stageLabel: ev.stageName,
+                    shortLabel: `${ev.dishName}: ${ev.stageName}`,
+                    durationLabel: `${ev.duration} mins`,
+                    inOven: ev.inOven,
+                    hasClash,
+                    peakOverlap,
+                    isEndMarker: false
+                });
+            }
+        });
+
+        timelineRows.sort((a, b) => a.sortTime - b.sortTime || a.priority - b.priority);
+        lastTimelineRows = timelineRows;
+
+        timelineRows.forEach(row => {
+            const isDone = completedTasks.has(row.key);
             const tr = document.createElement('tr');
-            if (hasClash) tr.className = 'row-clash';
+            if (isDone) tr.className = 'row-completed';
+            else if (row.hasClash) tr.className = 'row-clash';
+            else if (row.isEndMarker) tr.className = 'row-marker-end';
 
-            const locationBadge = ev.inOven
-                ? `<span class="pill pill-oven">🔥 In oven</span>`
-                : `<span class="pill pill-prep">🔪 Out of oven</span>`;
+            const locationBadge = row.inOven
+                ? `<span class="pill pill-oven">🔥 Oven</span>`
+                : `<span class="pill pill-prep">🔪 Prep/Rest</span>`;
 
-            const statusBadge = !ev.inOven
-                ? `<span style="color:#888; font-size:0.85rem;">—</span>`
-                : hasClash
-                    ? `<span class="pill pill-warn">⚠️ Clash (${peakOverlap}/${ovenCapacity})</span>`
-                    : `<span style="color:var(--accent); font-size:0.85rem; font-weight:600;">OK</span>`;
+            let statusBadge;
+            if (isDone) {
+                statusBadge = `<span style="color:var(--accent); font-size:0.85rem; font-weight:700;">✅ Done</span>`;
+            } else if (row.isEndMarker) {
+                statusBadge = row.inOven
+                    ? `<span class="pill pill-split">🔔 Remove prompt</span>`
+                    : `<span style="color:#888; font-size:0.85rem;">Done</span>`;
+            } else if (!row.inOven) {
+                statusBadge = `<span style="color:#888; font-size:0.85rem;">—</span>`;
+            } else if (row.hasClash) {
+                statusBadge = `<span class="pill pill-warn">⚠️ Clash (${row.peakOverlap}/${ovenCapacity})</span>`;
+            } else {
+                statusBadge = `<span style="color:var(--accent); font-size:0.85rem; font-weight:600;">OK</span>`;
+            }
 
             tr.innerHTML = `
-                <td class="timeline-time">${formatTime(ev.start)} – ${formatTime(ev.end)}</td>
-                <td><strong>${escapeHtml(ev.dishName)}</strong></td>
-                <td>${escapeHtml(ev.stageName)}</td>
-                <td>${ev.duration} mins</td>
+                <td style="text-align:center;">
+                    <input type="checkbox" class="done-checkbox" ${isDone ? 'checked' : ''} onchange="toggleTaskDone('${row.key}')" aria-label="Mark completed">
+                </td>
+                <td class="timeline-time">${escapeHtml(row.timeLabel)}</td>
+                <td class="task-text"><strong>${escapeHtml(row.dishName)}</strong></td>
+                <td class="task-text">${escapeHtml(row.stageLabel)}</td>
+                <td>${escapeHtml(row.durationLabel)}</td>
                 <td>${locationBadge}</td>
                 <td>${statusBadge}</td>
             `;
             tbody.appendChild(tr);
         });
+
+        renderLinearTimeline();
+    }
+
+    function renderLinearTimeline() {
+        const canvas = document.getElementById('linearCanvas');
+        const statusText = document.getElementById('nowStatusText');
+
+        if (lastTimelineRows.length === 0) {
+            canvas.innerHTML = `<div class="no-dishes">Add dishes to see the linear timeline.</div>`;
+            statusText.textContent = '';
+            return;
+        }
+
+        const minTaskMs = Math.min(...lastTimelineRows.map(r => r.sortTime));
+        const maxTaskMs = Math.max(lastServeTimeMs, ...lastTimelineRows.map(r => r.sortTime));
+        const paddingMs = 15 * 60000;
+        const startMs = minTaskMs - paddingMs;
+        const endMs = maxTaskMs + paddingMs;
+        const spanMs = Math.max(endMs - startMs, 60000);
+
+        const pct = ms => Math.max(0, Math.min(100, ((ms - startMs) / spanMs) * 100));
+
+        let html = `<div class="linear-track"></div>`;
+
+        // Start & Serving anchor ticks
+        html += `<div class="tick-label" style="left:${pct(minTaskMs)}%;">First: ${formatTime(new Date(minTaskMs))}</div>`;
+        html += `<div class="tick-label" style="left:${pct(lastServeTimeMs)}%;">Serve: ${formatTime(new Date(lastServeTimeMs))}</div>`;
+
+        // Task points alternating top/bottom to reduce overlap
+        lastTimelineRows.forEach((row, idx) => {
+            const isDone = completedTasks.has(row.key);
+            const dotClass = isDone ? 'dot-done' : (row.inOven ? 'dot-oven' : 'dot-prep');
+            const labelPos = idx % 2 === 0 ? 'top' : 'bottom';
+            const leftPct = pct(row.sortTime);
+            const tooltip = `${row.timeLabel} — ${row.dishName}: ${row.stageLabel}`;
+
+            html += `
+                <div class="linear-point" style="left:${leftPct}%;">
+                    <div class="point-label ${labelPos} ${isDone ? 'done' : ''}" title="${escapeAttr(tooltip)}">
+                        <strong>${formatTime(new Date(row.sortTime))}</strong><br>
+                        ${escapeHtml(row.shortLabel)}
+                    </div>
+                    <div class="point-dot ${dotClass}" title="${escapeAttr(tooltip)}" onclick="toggleTaskDone('${row.key}')"></div>
+                </div>
+            `;
+        });
+
+        // Current real-time marker
+        const now = new Date();
+        const nowMs = now.getTime();
+        const nowPct = pct(nowMs);
+        let note = `Current time: ${formatTime(now)}`;
+        if (nowMs < startMs) note += ' (before start)';
+        else if (nowMs > endMs) note += ' (after serving)';
+
+        statusText.innerHTML = `<strong>${escapeHtml(note)}</strong>`;
+        html += `
+            <div class="now-marker" style="left:${nowPct}%;">
+                <div class="now-badge">Now ${formatTime(now)}</div>
+            </div>
+        `;
+
+        canvas.innerHTML = html;
     }
 
     function escapeHtml(str) {
@@ -705,10 +1119,10 @@
         return escapeHtml(str);
     }
 
-    // Initialize on load
     window.onload = function() {
-        initStageBuilder();
+        cancelEdit();
         renderSchedule();
+        setInterval(renderLinearTimeline, 15000);
     };
 </script>
 
